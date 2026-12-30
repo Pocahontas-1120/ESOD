@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="334" viewBox="0 0 1080 334">
+<defs><marker id="end" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8" fill="#334155"/></marker></defs>
+<rect width="1080" height="334" fill="white"/>
+<g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#end)">
+<path d="M158 166h34"/><path d="M314 166h34"/><path d="M488 166h46"/><path d="M660 166h41"/><path d="M861 166h40"/><path d="M967 196v38"/><path d="M418 136V62H534"/>
+<path d="M597 92v44" stroke-dasharray="6 4"/><path d="M660 62H967v74" stroke-dasharray="6 4"/>
+<path d="M35 289h66"/><path d="M267 289h66" stroke-dasharray="6 4"/></g>
+<g fill="#f5f8fb" stroke="#c1d2e2">
+<rect x="22" y="136" width="136" height="60" rx="7" /><rect x="192" y="136" width="122" height="60" rx="7" /><rect x="348" y="136" width="140" height="60" rx="7" /><rect x="534" y="136" width="126" height="60" rx="7" fill="#e4efff" stroke="#165cc3"/><rect x="534" y="32" width="126" height="60" rx="7" fill="#e4efff" stroke="#165cc3"/><rect x="701" y="136" width="160" height="60" rx="7" /><rect x="901" y="136" width="132" height="60" rx="7" fill="#e4efff" stroke="#165cc3"/><rect x="901" y="234" width="132" height="60" rx="7" /></g>
+<g font-family="Arial,sans-serif" font-size="16" text-anchor="middle" fill="#172334" font-weight="bold">
+<text x="90" y="161">High-Resolution</text><text x="90" y="181">Image</text><text x="253" y="171">Shared Stem</text><text x="418" y="161">Shallow</text><text x="418" y="181">Feature Map</text><text x="597" y="171">AdaSlicer</text><text x="597" y="67">ObjSeeker</text><text x="781" y="161">Feature Extraction</text><text x="781" y="181">&amp; Aggregation</text><text x="967" y="171">SparseHead</text><text x="967" y="269">Detections</text><text x="782" y="52">Objectness map</text><text x="177" y="295">Feature flow</text><text x="423" y="295">Location guidance</text></g></svg>

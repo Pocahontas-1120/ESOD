@@ -1,0 +1,427 @@
+[
+  {
+    "scene_id": "scene_01",
+    "image_id": "0000335_03921_d_0000063",
+    "title": "Intersection",
+    "width": 1360,
+    "height": 765,
+    "statistics": {
+      "objects": 44,
+      "patch_count": 29,
+      "area_ratio": 0.4199942129629631,
+      "covered": 44,
+      "coverage": 1.0,
+      "tp": 40,
+      "fp": 6,
+      "fn": 4
+    },
+    "backup": false,
+    "assets": {
+      "01_original": {
+        "url": "images/scene_01/01_original.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "04_heatmap_overlay": {
+        "url": "images/scene_01/04_heatmap_overlay.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "06_patches": {
+        "url": "images/scene_01/06_patches.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "08_detection": {
+        "url": "images/scene_01/08_detection.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "11_pipeline": {
+        "url": "images/scene_01/11_pipeline.webp",
+        "width": 1374,
+        "height": 878
+      },
+      "13_resolution": {
+        "url": "images/scene_01/13_resolution.webp",
+        "width": 1572,
+        "height": 1037
+      }
+    }
+  },
+  {
+    "scene_id": "scene_02",
+    "image_id": "0000026_00000_d_0000024",
+    "title": "Sparse parking lot",
+    "width": 1360,
+    "height": 765,
+    "statistics": {
+      "objects": 8,
+      "patch_count": 13,
+      "area_ratio": 0.1585165895061728,
+      "covered": 8,
+      "coverage": 1.0,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0
+    },
+    "backup": false,
+    "assets": {
+      "01_original": {
+        "url": "images/scene_02/01_original.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "02_ground_truth": {
+        "url": "images/scene_02/02_ground_truth.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "04_heatmap_overlay": {
+        "url": "images/scene_02/04_heatmap_overlay.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "06_patches": {
+        "url": "images/scene_02/06_patches.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "07_retained": {
+        "url": "images/scene_02/07_retained.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "08_detection": {
+        "url": "images/scene_02/08_detection.webp",
+        "width": 1360,
+        "height": 765
+      }
+    }
+  },
+  {
+    "scene_id": "scene_03",
+    "image_id": "0000291_03801_d_0000887",
+    "title": "Crowded crossing",
+    "width": 1360,
+    "height": 765,
+    "statistics": {
+      "objects": 191,
+      "patch_count": 29,
+      "area_ratio": 0.37234760802469125,
+      "covered": 188,
+      "coverage": 0.9842931937172775,
+      "tp": 102,
+      "fp": 88,
+      "fn": 89
+    },
+    "backup": false,
+    "assets": {
+      "01_original": {
+        "url": "images/scene_03/01_original.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "02_ground_truth": {
+        "url": "images/scene_03/02_ground_truth.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "04_heatmap_overlay": {
+        "url": "images/scene_03/04_heatmap_overlay.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "06_patches": {
+        "url": "images/scene_03/06_patches.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "08_detection": {
+        "url": "images/scene_03/08_detection.webp",
+        "width": 1360,
+        "height": 765
+      }
+    }
+  },
+  {
+    "scene_id": "scene_04",
+    "image_id": "0000055_00000_d_0000109",
+    "title": "Night market",
+    "width": 960,
+    "height": 540,
+    "statistics": {
+      "objects": 101,
+      "patch_count": 32,
+      "area_ratio": 0.4435763888888887,
+      "covered": 89,
+      "coverage": 0.8811881188118812,
+      "tp": 53,
+      "fp": 18,
+      "fn": 48
+    },
+    "backup": false,
+    "assets": {
+      "01_original": {
+        "url": "images/scene_04/01_original.webp",
+        "width": 960,
+        "height": 540
+      },
+      "02_ground_truth": {
+        "url": "images/scene_04/02_ground_truth.webp",
+        "width": 960,
+        "height": 540
+      },
+      "04_heatmap_overlay": {
+        "url": "images/scene_04/04_heatmap_overlay.webp",
+        "width": 960,
+        "height": 540
+      },
+      "06_patches": {
+        "url": "images/scene_04/06_patches.webp",
+        "width": 960,
+        "height": 540
+      },
+      "08_detection": {
+        "url": "images/scene_04/08_detection.webp",
+        "width": 960,
+        "height": 540
+      }
+    }
+  },
+  {
+    "scene_id": "scene_05",
+    "image_id": "0000086_00592_d_0000002",
+    "title": "Outside the patches",
+    "width": 960,
+    "height": 540,
+    "statistics": {
+      "objects": 65,
+      "patch_count": 25,
+      "area_ratio": 0.3022280092592593,
+      "covered": 59,
+      "coverage": 0.9076923076923077,
+      "tp": 48,
+      "fp": 18,
+      "fn": 17
+    },
+    "backup": false,
+    "assets": {
+      "01_original": {
+        "url": "images/scene_05/01_original.webp",
+        "width": 960,
+        "height": 540
+      },
+      "02_ground_truth": {
+        "url": "images/scene_05/02_ground_truth.webp",
+        "width": 960,
+        "height": 540
+      },
+      "04_heatmap_overlay": {
+        "url": "images/scene_05/04_heatmap_overlay.webp",
+        "width": 960,
+        "height": 540
+      },
+      "06_patches": {
+        "url": "images/scene_05/06_patches.webp",
+        "width": 960,
+        "height": 540
+      },
+      "08_detection": {
+        "url": "images/scene_05/08_detection.webp",
+        "width": 960,
+        "height": 540
+      },
+      "10_zoom": {
+        "url": "images/scene_05/10_zoom.webp",
+        "width": 1114,
+        "height": 732
+      }
+    }
+  },
+  {
+    "scene_id": "scene_06",
+    "image_id": "0000271_05001_d_0000397",
+    "title": "Below the threshold",
+    "width": 1360,
+    "height": 765,
+    "statistics": {
+      "objects": 90,
+      "patch_count": 24,
+      "area_ratio": 0.3371913580246915,
+      "covered": 90,
+      "coverage": 1.0,
+      "tp": 50,
+      "fp": 25,
+      "fn": 40
+    },
+    "backup": false,
+    "assets": {
+      "01_original": {
+        "url": "images/scene_06/01_original.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "02_ground_truth": {
+        "url": "images/scene_06/02_ground_truth.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "04_heatmap_overlay": {
+        "url": "images/scene_06/04_heatmap_overlay.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "06_patches": {
+        "url": "images/scene_06/06_patches.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "08_detection": {
+        "url": "images/scene_06/08_detection.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "10_zoom": {
+        "url": "images/scene_06/10_zoom.webp",
+        "width": 1114,
+        "height": 732
+      }
+    }
+  },
+  {
+    "scene_id": "scene_07",
+    "image_id": "0000253_00001_d_0000001",
+    "title": "Aerial view",
+    "width": 960,
+    "height": 540,
+    "statistics": {
+      "objects": 106,
+      "patch_count": 32,
+      "area_ratio": 0.3855613425925926,
+      "covered": 97,
+      "coverage": 0.9150943396226415,
+      "tp": 87,
+      "fp": 29,
+      "fn": 19
+    },
+    "backup": true,
+    "assets": {
+      "01_original": {
+        "url": "images/scene_07/01_original.webp",
+        "width": 960,
+        "height": 540
+      },
+      "02_ground_truth": {
+        "url": "images/scene_07/02_ground_truth.webp",
+        "width": 960,
+        "height": 540
+      },
+      "04_heatmap_overlay": {
+        "url": "images/scene_07/04_heatmap_overlay.webp",
+        "width": 960,
+        "height": 540
+      },
+      "06_patches": {
+        "url": "images/scene_07/06_patches.webp",
+        "width": 960,
+        "height": 540
+      },
+      "08_detection": {
+        "url": "images/scene_07/08_detection.webp",
+        "width": 960,
+        "height": 540
+      }
+    }
+  },
+  {
+    "scene_id": "scene_08",
+    "image_id": "0000289_06201_d_0000842",
+    "title": "Sun glare",
+    "width": 1360,
+    "height": 765,
+    "statistics": {
+      "objects": 79,
+      "patch_count": 26,
+      "area_ratio": 0.36945408950617276,
+      "covered": 78,
+      "coverage": 0.9873417721518988,
+      "tp": 69,
+      "fp": 19,
+      "fn": 10
+    },
+    "backup": true,
+    "assets": {
+      "01_original": {
+        "url": "images/scene_08/01_original.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "02_ground_truth": {
+        "url": "images/scene_08/02_ground_truth.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "04_heatmap_overlay": {
+        "url": "images/scene_08/04_heatmap_overlay.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "06_patches": {
+        "url": "images/scene_08/06_patches.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "08_detection": {
+        "url": "images/scene_08/08_detection.webp",
+        "width": 1360,
+        "height": 765
+      }
+    }
+  },
+  {
+    "scene_id": "scene_09",
+    "image_id": "0000276_04001_d_0000527",
+    "title": "Toll plaza",
+    "width": 1360,
+    "height": 765,
+    "statistics": {
+      "objects": 54,
+      "patch_count": 19,
+      "area_ratio": 0.25265239197530853,
+      "covered": 48,
+      "coverage": 0.8888888888888888,
+      "tp": 33,
+      "fp": 26,
+      "fn": 21
+    },
+    "backup": true,
+    "assets": {
+      "01_original": {
+        "url": "images/scene_09/01_original.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "02_ground_truth": {
+        "url": "images/scene_09/02_ground_truth.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "04_heatmap_overlay": {
+        "url": "images/scene_09/04_heatmap_overlay.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "06_patches": {
+        "url": "images/scene_09/06_patches.webp",
+        "width": 1360,
+        "height": 765
+      },
+      "08_detection": {
+        "url": "images/scene_09/08_detection.webp",
+        "width": 1360,
+        "height": 765
+      }
+    }
+  }
+]

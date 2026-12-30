@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      ESOD: Efficient Small Object Detection on High-Resolution Images
+    </title>
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+    <link rel="stylesheet" href="styles/paper.css" />
+    <link rel="stylesheet" href="styles/r5.css" /><link rel="stylesheet" href="styles/r6.css" />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/esod/images/scene_01/08_detection.webp"
+    />
+    <script defer src="js/assets.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/figures.js"></script>
+    <link rel="stylesheet" href="assets/method-explorer/method-explorer.css">
+<link rel="stylesheet" href="styles/r7.css">
+<link rel="stylesheet" href="styles/r8.css">
+<script defer src="assets/method-explorer/scenes/real-scenes.js"></script>
+<script defer src="assets/method-explorer/method-explorer.js"></script>
+<script defer src="js/method-host.js"></script>
+    
+    
+    <script defer src="js/chart-gallery.js"></script>
+    <script defer src="js/r6.js"></script><script defer src="js/media.js"></script>
+    <noscript
+      ><style>
+        .crop,
+        #menu,
+        .js,
+        .seg,
+        #local,
+        #viewer,
+        .mobileCrop {
+          display: none !important;
+        }
+        #links {
+          display: flex !important;
+          position: static !important;
+          gap: 10px !important;
+          flex-wrap: wrap;
+        }
+        header {
+          position: static !important;
+        }
+        nav {
+          height: auto !important;
+          flex-wrap: wrap;
+        }
+        .sheet {
+          display: block !important;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <a class="skip" href="#top">Skip to content</a>
+    <header>
+      <nav>
+        <a class="brand" href="#top">ESOD</a
+        ><button id="menu" aria-controls="links" aria-expanded="false">
+          Menu
+        </button>
+        <div id="links">
+          <a href="#motivation">Motivation</a><a href="#method">Method</a
+          ><a href="#results">Results</a><a href="#analysis">Analysis</a
+          ><a href="#citation">Citation</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section id="top">
+        <h1>
+          <em>ESOD</em>: Efficient Small Object Detection <br />on
+          <span>High-Resolution</span> Images
+        </h1>
+        <div class="authors">
+          Kai&nbsp;Liu, Zhihang&nbsp;Fu, Sheng&nbsp;Jin, Ze&nbsp;Chen,
+          Fan&nbsp;Zhou, Rongxin&nbsp;Jiang, Yaowu&nbsp;Chen, Jieping&nbsp;Ye
+        </div>
+        <a class="doi" href="https://doi.org/10.1109/TIP.2024.3501853"
+          >IEEE Transactions on Image Processing ·
+          <span>Vol. 34 · 2025</span></a
+        >
+        <div class="actions row">
+          <a class="btn" href="https://arxiv.org/pdf/2407.16424">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M4 2h10v6h6v4H4zM15 2l5 5h-5z" />
+              <path
+                d="M3 21v-7h2.5a1.8 1.8 0 0 1 0 3.6H3m7-3.6v7h1.6c4 0 4-7 0-7zm8 7v-7h4m-4 3.5h3"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Paper</a
+          >
+          <a class="btn" href="https://arxiv.org/abs/2407.16424">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path stroke-width="2.4" d="M4 21 19 3M5 3l15 18" />
+              <path stroke-width="1.2" d="M7 3l12 14-1 4L5 6z" />
+            </svg>
+            arXiv</a
+          >
+          <a class="btn" href="https://github.com/alibaba/esod">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path
+                d="M12 .8A11.4 11.4 0 0 0 8.4 23c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.3-3.9-1.3-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.1v3.2c0 .4.2.7.8.6A11.4 11.4 0 0 0 12 .8Z"
+              />
+            </svg>
+            Code</a
+          >
+          <a class="btn primary" href="#explorer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle
+                cx="12"
+                cy="12"
+                r="9.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path fill="currentColor" d="M10 7.5v9l7-4.5z" />
+            </svg>
+            Interactive Demo</a
+          >
+        </div>
+        <p class="intro">
+          <strong>See more. <em>Compute less.</em></strong>
+          ESOD uses early features to focus computation on likely objects in
+          high-resolution images.
+        </p>
+        <figure>
+          <div class="film">
+            <video
+              id="loop"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="assets/esod/images/scene_01/08_detection.webp"
+              src="assets/esod/video/esod_loop.mp4"
+              aria-label="Intersection preview"
+            ></video
+            ><button class="js" id="preview" aria-label="Play preview">
+              Play preview
+            </button>
+          </div>
+          <figcaption class="bar">
+            Our reproduction · A VisDrone intersection viewed through successive
+            stages of ESOD.<a href="#video"
+              >Watch the full experiment (55s) ↓</a
+            >
+          </figcaption>
+        </figure>
+
+        <article id="overview">
+          <h2>Abstract</h2>
+          <p>
+            Enlarging input images is a straightforward and effective approach
+            to promote small object detection. However, simple image enlargement
+            is significantly expensive on both computations and GPU memory. In
+            fact, small objects are usually sparsely distributed and locally
+            clustered. Therefore, massive feature extraction computations are
+            wasted on the non-target background area of images. Recent works
+            have tried to pick out target-containing regions using an extra
+            network and perform conventional object detection, but the newly
+            introduced computation limits their final performance.
+          </p>
+          <p>
+            In this paper, we propose to reuse the detector’s backbone to
+            conduct feature-level object-seeking and patch-slicing, which can
+            avoid redundant feature extraction and reduce the computation cost.
+            Incorporating with a sparse detection head, we are able to detect
+            small objects on high-resolution inputs (e.g., 1080P or larger) for
+            superior performance. The resulting Efficient Small Object Detection
+            (ESOD) approach is a generic framework, which can be applied to both
+            CNN- and ViT-based detectors to save the computation and GPU memory
+            costs.
+          </p>
+          <p>
+            Extensive experiments demonstrate the efficacy and efficiency of our
+            method. In particular, our method consistently surpasses the SOTA
+            detectors by a large margin (e.g., 8% gains on AP) on the
+            representative VisDrone, UAVDT, and TinyPerson datasets. Code is
+            available at
+            <a href="https://github.com/alibaba/esod"
+              >https://github.com/alibaba/esod</a
+            >.
+          </p>
+        </article>
+      </section>
+      <section id="motivation">
+<article>
+<div class="eyebrow">01 / Motivation</div><h2>Why process every region in equal detail?</h2><div class="seg js" id="reasons"><button aria-controls="sparse" aria-pressed="true">01 · Sparse Distribution</button><button aria-controls="tiny" aria-pressed="false">02 · Tiny Objects</button></div>
+<div class="switchStack"><figure class="motives" data-rect="588 390 288 216" id="sparse">
+<div>
+<div class="zoomPlate"><div class="full">
+<img alt="Highway divided into an eight-by-eight grid" height="740" loading="lazy" src="assets/paper/fig1.webp" width="1205"/>
+<div class="mark"><span>Detail</span></div>
+</div><a aria-label="Enlarge Highway divided into an eight-by-eight grid" class="enlarge" data-alt="Highway divided into an eight-by-eight grid" href="assets/paper/fig1.webp" id="fullRoad" title="Enlarge Highway divided into an eight-by-eight grid"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg></a></div>
+
+<div class="source"><a href="https://arxiv.org/pdf/2407.16424v2#page=1">Liu et al., Fig. 1</a> · Objects cluster along the road. Gray cells are empty.</div></div>
+<div>
+<div class="zoomPlate"><div class="crop" id="roadDetail"></div><a aria-label="Enlarge Vehicles clustered along the highway" class="enlarge" data-alt="Vehicles clustered along the highway" href="assets/paper/fig1.webp" id="roadLink" title="Enlarge Vehicles clustered along the highway"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg></a></div>
+
+<p><strong>73.7%</strong>of cells in a uniform 8 × 8 grid contain no objects on average across VisDrone.</p></div>
+
+</figure>
+<figure class="motives" data-rect="686 144 128 96" hidden="" id="tiny">
+<div>
+<div class="zoomPlate"><div class="full">
+<img alt="Intersection with a pedestrian beside a sign" height="765" loading="lazy" src="assets/esod/images/scene_01/01_original.webp" width="1360"/>
+<div class="mark"><span>Detail</span></div>
+</div><a aria-label="Enlarge Intersection with a pedestrian beside a sign" class="enlarge" data-alt="Intersection with a pedestrian beside a sign" href="assets/esod/images/scene_01/01_original.webp" id="fullScene" title="Enlarge Intersection with a pedestrian beside a sign"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg></a></div>
+
+<div class="source">Our reproduction · VisDrone</div></div>
+<div>
+<div class="zoomPlate"><div class="crop" id="detail"></div><a aria-label="Enlarge Pedestrian beside the sign" class="enlarge" data-alt="Pedestrian beside the sign" href="assets/esod/images/scene_01/01_original.webp" id="cropLink" title="Enlarge Pedestrian beside the sign"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg></a></div>
+
+<p><strong>Small objects, limited pixels.</strong>Higher resolution reveals the pedestrian beside the sign but also increases background computation.</p></div>
+
+</figure>
+</div><p class="question">
+            Can a detector keep the detail without processing every region in
+            depth?
+          </p>
+</article>
+</section>
+<section id="method">
+<article>
+<div class="eyebrow">02 / Method</div>
+<h2>Architecture and Key Components</h2>
+          ESOD extracts shallow features across the entire image. It then
+          selects patches on the feature map for deeper processing.
+        </article>
+<figure id="architecture">
+<div class="seg js" id="archTabs">
+<button aria-pressed="true">Paper Architecture</button><button aria-pressed="false">Team Illustration</button>
+</div>
+<div class="switchStack"><div id="originalArch">
+<div class="zoomPlate"><img alt="Panel (a) traces ESOD through shared features, objectness, slicing, the neck and sparse detection. Panel (b) shows a conventional detector." decoding="async" height="910" loading="lazy" src="assets/paper/fig4.webp" width="2585"/><a aria-label="Enlarge ESOD paper, Figure 4" class="enlarge" data-alt="ESOD paper, Figure 4" href="assets/paper/fig4.webp" title="Enlarge ESOD paper, Figure 4"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg></a></div>
+<figcaption class="bar">
+<a href="https://arxiv.org/pdf/2407.16424v2#page=4">Source: Liu et al., ESOD, Fig. 4.</a>
+</figcaption>
+<p>
+              Start with the conventional detector in panel (b). In panel (a),
+              ESOD shares the early computation, then sends selected feature
+              patches to the neck. Follow the arrows down the right side and
+              back to the left through the sparse detection head.
+            </p>
+</div>
+<div hidden="" id="teamArch">
+<div class="zoomPlate"><img src="assets/method/method-architecture.svg" width="1340" height="1140" loading="lazy" alt="ESOD passes shallow features through ObjSeeker, AdaSlicer, the neck and SparseHead."><a aria-label="Enlarge team illustration of ESOD" class="enlarge" data-alt="team illustration of ESOD" href="assets/method/method-architecture@2x.png" data-svg="assets/method/method-architecture.svg" id="teamZoom" title="Enlarge team illustration of ESOD"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg></a></div>
+<figcaption>ObjSeeker identifies likely targets. AdaSlicer forwards the selected feature patches to the neck.
+<span class="source">Illustrative example · Redrawn by our team based on <a href="https://arxiv.org/pdf/2407.16424v2#page=2">Liu et al., Fig. 2</a>.</span></figcaption>
+</div>
+</div></figure>
+<div id="modules"><div id="components">
+<button aria-controls="panel5" aria-expanded="false" class="explain js"><span>01</span>ObjSeeker</button>
+<button aria-controls="panel6" aria-expanded="false" class="explain js"><span>02</span>AdaSlicer</button>
+<button aria-controls="panel7" aria-expanded="false" class="explain js"><span>03</span>SparseHead</button>
+</div><div id="moduleDetail">
+<figure class="module" hidden="" id="panel5">
+<div class="zoomPlate"><img alt="Gaussian, SAM and hybrid training masks" decoding="async" height="570" loading="lazy" src="assets/paper/fig5.webp" width="1275"/><a aria-label="Enlarge ESOD paper, Figure 5" class="enlarge" data-alt="ESOD paper, Figure 5" href="assets/paper/fig5.webp" title="Enlarge ESOD paper, Figure 5"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg></a></div>
+<figcaption>ObjSeeker learns to locate objects using Gaussian, SAM or hybrid masks as training targets.<span class="source"><a href="https://arxiv.org/pdf/2407.16424v2#page=4">Liu et al., Fig. 5</a></span></figcaption>
+
+</figure>
+<figure class="module" hidden="" id="panel6">
+<div class="zoomPlate"><img alt="Uniform slicing, initialization at an object center and adjustment to include nearby objects" decoding="async" height="420" loading="lazy" src="assets/paper/fig6.webp" width="1530"/><a aria-label="Enlarge ESOD paper, Figure 6" class="enlarge" data-alt="ESOD paper, Figure 6" href="assets/paper/fig6.webp" title="Enlarge ESOD paper, Figure 6"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg></a></div>
+<figcaption>AdaSlicer groups nearby objects into feature patches. Our run used Fast AdaSlicer.<span class="source"><a href="https://arxiv.org/pdf/2407.16424v2#page=5">Liu et al., Fig. 6</a></span></figcaption>
+
+</figure>
+<figure class="module" hidden="" id="panel7">
+<div class="zoomPlate"><img alt="Dense prediction sites, an objectness mask and sparse prediction sites" decoding="async" height="426" loading="lazy" src="assets/paper/fig7.webp" width="1530"/><a aria-label="Enlarge ESOD paper, Figure 7" class="enlarge" data-alt="ESOD paper, Figure 7" href="assets/paper/fig7.webp" title="Enlarge ESOD paper, Figure 7"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg></a></div>
+<figcaption>SparseHead predicts boxes only at likely object locations, marked by red stars.<span class="source"><a href="https://arxiv.org/pdf/2407.16424v2#page=5">Liu et al., Fig. 7</a></span></figcaption>
+
+</figure>
+</div></div>
+
+<div id="explorer">
+<h3 id="explorerTitle">Explore ESOD Step by Step</h3>
+<p class="source">Follow the detection pipeline and inspect how ESOD selects regions, preserves feature patches and predicts objects.</p>
+<div id="method-explorer"></div>
+<noscript><img src="assets/esod/images/scene_01/11_pipeline.webp" alt="Original image, heatmap, selected patches and detections"></noscript>
+</div></section>
+<section id="results">
+<article id="reported">
+<div class="bar">
+<div class="eyebrow">03 / Results</div>
+
+</div>
+<h2>Accuracy and Efficiency on VisDrone</h2>
+<div class="metrics">
+<span class="swipe">Scroll to see all seven columns →</span>
+<div aria-label="VisDrone results. Scroll horizontally to see all seven columns." class="scrollTable" role="region" tabindex="0">
+<table aria-describedby="benchSource" id="benchmark">
+<thead>
+<tr>
+<th scope="col">Source</th>
+<th scope="col">Model</th>
+<th scope="col">Input<span class="long"> (px)</span></th>
+<th scope="col">AP ↑</th>
+<th scope="col">AP<sub>50</sub> ↑</th>
+<th scope="col">GFLOPs ↓</th>
+<th scope="col">FPS ↑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paper</td>
+<th scope="row">YOLOv5</th>
+<td>1,536</td>
+<td>36.2</td>
+<td>60.1</td>
+<td>264.9</td>
+<td>26.1</td>
+</tr>
+<tr>
+<td>Paper</td>
+<th scope="row">ESOD</th>
+<td>1,536</td>
+<td>36.0</td>
+<td>59.7</td>
+<td><b>119.5</b></td>
+<td><b>36.4</b></td>
+</tr>
+<tr>
+<td>Paper</td>
+<th scope="row">ESOD†</th>
+<td>1,920</td>
+<td><b>37.9</b></td>
+<td><b>62.3</b></td>
+<td>180.6</td>
+<td>28.6</td>
+</tr>
+<tr>
+<td>
+<b><span class="long">Our reproduction</span><span class="short">Ours</span></b>
+</td>
+<th scope="row">ESOD<span class="long"> (S1536)</span></th>
+<td>1,536</td>
+<td>34.38</td>
+<td>58.01</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="hint" id="benchSource">
+<a href="https://arxiv.org/pdf/2407.16424v2#page=8">Liu et al., Table III</a>
+              · Input is the longer side in pixels. † Both dimensions scaled by
+              1.25.
+            </p><div class="findings"><p><span>Paper</span><b>54.9% fewer operations</b>AP fell 0.2 points vs. YOLOv5 at 1,536&nbsp;px.</p><p><span>Our reproduction</span><b>34.38 AP</b>On 548 validation images, S1536 scored 1.62 points below the published result.</p></div>
+
+
+<details>
+<summary>Evaluation details</summary>
+              Our AP<sub>50</sub> was 1.69 points below the paper’s result. The
+              paper measured FPS on a V100 with batch size 1. We omit GFLOPs
+              because counts for sparse operations are incomplete. Our timing
+              uses a shared RTX A6000 with batch size 1 and 150 images per
+              trial. <a href="#additional">Chart 08</a> reports forward and NMS
+              latency.
+             We count same-class matches at IoU ≥ 0.50 and score ≥ 0.25 for the method explorer and recall analysis.</details>
+</div>
+</article>
+<article id="additional">
+<h3>Explore All Experimental Results</h3><p>Browse 12 charts on training, accuracy, efficiency, region selection and detection errors.</p>
+<div hidden="" id="chartGroups"></div>
+<div id="charts"></div>
+<button aria-controls="charts" aria-expanded="false" id="allCharts">
+            View All 12 Charts
+          </button>
+</article>
+</section>
+<section id="analysis">
+<article>
+<div class="eyebrow">04 / Further Analysis</div>
+<h2>Does Selecting the Right Regions Guarantee Detection?</h2>
+<p>We compared region selection with detection performance across 548 validation images.</p>
+<dl class="outcomes"><div><dt>Selected Area</dt><dd>30.80%</dd></div><div><dt>Center Coverage</dt><dd>97.68%</dd></div><div><dt>Detection Recall</dt><dd>71.87%</dd></div></dl><p class="hint">Area is averaged per image. Coverage and recall use all 38,759 annotations. Matches require the same class, IoU ≥ 0.50 and a score ≥ 0.25.</p>
+</article>
+<div class="pair">
+<figure>
+<div class="zoomPlate"><img alt="Selected area by object count" decoding="async" height="806" loading="lazy" src="assets/esod/figures/web/05_area_groups.webp" width="1440"/><a aria-label="Enlarge Selected area by object count" class="enlarge" data-alt="Selected area by object count" data-svg="assets/esod/figures/svg/05_area_groups.svg" href="assets/esod/figures/web/05_area_groups.webp" title="Enlarge Selected area by object count"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg></a></div>
+<figcaption>
+              Median selected area rises from 17.2% in sparse scenes to 40.8% in
+              dense scenes. Overlapping patches count once.
+            </figcaption>
+
+</figure>
+<figure>
+<div class="zoomPlate"><img alt="Center coverage and detection recall" decoding="async" height="806" loading="lazy" src="assets/esod/figures/web/06_coverage.webp" width="1440"/><a aria-label="Enlarge Center coverage and detection recall" class="enlarge" data-alt="Center coverage and detection recall" data-svg="assets/esod/figures/svg/06_coverage.svg" href="assets/esod/figures/web/06_coverage.webp" title="Enlarge Center coverage and detection recall"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg></a></div>
+<figcaption>
+              Dense scenes have 98.03% center coverage and 69.03% detection
+              recall. Error bars show 95% intervals from resampling image
+              sequences.
+            </figcaption>
+
+</figure>
+</div>
+<article>
+<details>
+<summary>How we measured coverage · View chart data</summary>
+<p>
+              We average the union of selected patches as a fraction of each
+              image. This measures area, not speed. The
+              <a href="https://arxiv.org/pdf/2407.16424v2#page=9">paper</a>
+              relates retained patches to computational cost. Both coverage and
+              recall use 38,759 annotations as their denominator.
+            </p>
+<p>
+              Images are grouped by annotated object count. Sparse 1–29 (96
+              images), medium 30–99 (341), dense 100+ (111).
+            </p>
+<div class="scroll" tabindex="0">
+<table>
+<tr>
+<th>Group</th>
+<th>Images</th>
+<th>Median selected area</th>
+<th>Center coverage</th>
+<th>Detection recall</th>
+</tr>
+<tr>
+<td>Sparse</td>
+<td>96</td>
+<td>17.20%</td>
+<td>95.82%</td>
+<td>74.91%</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>341</td>
+<td>30.97%</td>
+<td>97.56%</td>
+<td>73.65%</td>
+</tr>
+<tr>
+<td>Dense</td>
+<td>111</td>
+<td>40.77%</td>
+<td>98.03%</td>
+<td>69.03%</td>
+</tr>
+</table>
+</div>
+            Of 38,759 annotations, 37,859 had centers inside selected patches
+            and 27,856 matched a detection. Predictions can cross patch
+            boundaries. Even among objects with centers outside the patches, 42
+            had a match.
+          </details>
+<div class="discovery"><strong>92.13%</strong><div><b>of unmatched objects had their centers inside the selected regions.</b><p>That’s 10,045 of 10,903 unmatched annotations. Center coverage alone cannot explain why a detection was missed.</p></div></div><h3 class="sub" id="boundary">When Does Region Selection Succeed or Fail?</h3>
+
+
+</article>
+<div id="cases"><div class="js" id="caseNav"><button aria-controls="study0" aria-pressed="true"><img alt="" loading="lazy" src="assets/paper/fig12a.webp"/><span>Case A · Paper</span>Beyond the Boundary</button><button aria-controls="study1" aria-pressed="false"><svg aria-hidden="true" viewBox="18 408 530 298" preserveAspectRatio="xMidYMid slice"><image height="732" href="assets/esod/images/scene_05/10_zoom.webp" width="1114"/></svg><span>Case B · Ours</span>Outside the Patches</button><button aria-controls="study2" aria-pressed="false"><svg aria-hidden="true" viewBox="18 408 530 298" preserveAspectRatio="xMidYMid slice"><image height="732" href="assets/esod/images/scene_06/10_zoom.webp" width="1114"/></svg><span>Case C · Ours</span>Below the Threshold</button></div><div class="switchStack"><figure id="study0">
+<div class="zoomPlate"><div class="boundaryPair">
+<img alt="The red outline at the left marks a vehicle extending beyond the yellow patch." decoding="async" height="432" loading="lazy" src="assets/paper/fig12a.webp" width="768"/><img alt="Objectness heatmap for the same road scene." decoding="async" height="432" loading="lazy" src="assets/paper/fig12b.webp" width="762"/>
+</div><a aria-label="Enlarge ESOD paper, Figure 12" class="enlarge" data-alt="ESOD paper, Figure 12" href="assets/paper/fig12.webp" title="Enlarge ESOD paper, Figure 12"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg></a></div>
+<figcaption class="bar">
+<a href="https://arxiv.org/pdf/2407.16424v2#page=11">Detail from Fig. 12, Liu et al. · VisDrone</a>
+</figcaption>
+<figcaption class="observation">The vehicle outlined in red extends beyond the yellow patch, yet ESOD detects the whole vehicle. Features computed before slicing can carry information across the boundary.</figcaption></figure>
+<figure hidden="" id="study1">
+
+<div class="zoomPlate"><div class="sheet">
+<img alt="Outside the selected patches across annotation, heatmap, patches and detections" decoding="async" height="732" loading="lazy" src="assets/esod/images/scene_05/10_zoom.webp" width="1114"/>
+</div><a aria-label="Enlarge Outside the selected patches" class="enlarge" data-alt="Outside the selected patches" data-svg="" href="assets/esod/images/scene_05/10_zoom.webp" title="Enlarge Outside the selected patches"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg></a></div>
+<div class="mobileCrop">
+<div class="seg" id="case0">
+<button aria-pressed="true">Annotation</button><button aria-pressed="false">Heatmap</button><button aria-pressed="false">Patches</button><button aria-pressed="false">Detections</button>
+</div>
+<div class="zoomPlate"><div class="crop"></div><a aria-label="Enlarge Outside the selected patches" class="enlarge" data-alt="Outside the selected patches" data-svg="" href="assets/esod/images/scene_05/10_zoom.webp" title="Enlarge Outside the selected patches"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg></a></div>
+</div>
+<figcaption>
+              The circled pedestrian by the fence lies outside all selected
+              patches. No retained prediction matches this pedestrian.
+             This is consistent with a miss during region selection.</figcaption>
+
+<button class="methodJump" data-method-scene="scene_05">Inspect in Method Explorer ↗</button>
+</figure>
+<figure hidden="" id="study2">
+
+<div class="zoomPlate"><div class="sheet">
+<img alt="Covered but below the threshold across annotation, heatmap, patches and detections" decoding="async" height="732" loading="lazy" src="assets/esod/images/scene_06/10_zoom.webp" width="1114"/>
+</div><a aria-label="Enlarge Covered but below the threshold" class="enlarge" data-alt="Covered but below the threshold" data-svg="" href="assets/esod/images/scene_06/10_zoom.webp" title="Enlarge Covered but below the threshold"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg></a></div>
+<div class="mobileCrop">
+<div class="seg" id="case1">
+<button aria-pressed="true">Annotation</button><button aria-pressed="false">Heatmap</button><button aria-pressed="false">Patches</button><button aria-pressed="false">Detections</button>
+</div>
+<div class="zoomPlate"><div class="crop"></div><a aria-label="Enlarge Covered but below the threshold" class="enlarge" data-alt="Covered but below the threshold" data-svg="" href="assets/esod/images/scene_06/10_zoom.webp" title="Enlarge Covered but below the threshold"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg></a></div>
+</div>
+<figcaption>
+              The entire bicycle box is covered. A same-class prediction
+              overlaps it at IoU ≥ 0.50 but scores 0.225, below the 0.25 cutoff.
+             Full coverage did not guarantee a match.</figcaption>
+
+<button class="methodJump" data-method-scene="scene_06">Inspect in Method Explorer ↗</button>
+</figure>
+</div></div>
+<article id="takeaway"><h3>Takeaway</h3><p>ESOD concentrates computation on promising regions while retaining most annotated object centers. Our reproduction shows that high spatial coverage alone cannot guarantee successful detection.</p></article><figure id="video">
+<h3>Experiment video</h3>
+<video controls="" id="demo" playsinline="" poster="assets/esod/video/poster.jpg" preload="none" src="assets/esod/video/esod_demo_720p.mp4"></video>
+<div class="bar">
+<figcaption>
+              Watch the 55-second experiment from the original intersection to a
+              missed pedestrian.
+            </figcaption>
+<a href="assets/esod/video/esod_demo_1080p.mp4">Open in HD ↗</a>
+</div>
+<a hidden="" href="assets/esod/video/esod_demo_720p.mp4" id="videoFile">Open video file</a>
+<div class="js" id="chapters">
+<button>00:00 Intersection</button><button>00:14 Heatmap</button><button>00:20 Patches</button><button>00:31 Detections</button><button>00:37 Other scenes</button><button>00:43 Missed pedestrian</button>
+</div>
+<details>
+<summary>Transcript</summary>
+<p>
+<b>00:00</b> How much of an aerial image needs further processing?
+            </p>
+<p>
+<b>00:04</b> Look for the people at the edges of the intersection.
+            </p>
+<p><b>00:09</b> The orange boxes show all 44 annotated objects.</p>
+<p>
+<b>00:14</b> ObjSeeker predicts where objects are likely to
+              appear.
+            </p>
+<p><b>00:20</b> AdaSlicer selects patches on the feature map.</p>
+<p>
+<b>00:26</b> The selected patches cover every labeled center in
+              this image.
+            </p>
+<p>
+<b>00:31</b> Four objects still go unmatched at a score cutoff of
+              0.25.
+            </p>
+<p>
+<b>00:37</b> The two scenes show how the selected area can vary.
+            </p>
+<p>
+<b>00:43</b> The circled pedestrian falls outside every patch and
+              goes undetected.
+            </p>
+<p>
+<b>00:50</b> Covering a target center does not guarantee a
+              detection.
+            </p>
+</details>
+<p class="hint">
+            Aerial imagery and annotations © AISKYEYE, Tianjin University,
+            VisDrone2019-DET. Reproduction using Alibaba ESOD. Visual overlays
+            and analysis by our team.
+          </p>
+</figure>
+</section>
+<section id="citation">
+        <footer>
+          <div class="bar">
+            <h2>Citation &amp; Credits</h2>
+            <button class="js" id="copy">Copy BibTeX</button>
+          </div>
+          <span role="status" id="feedback"></span>
+          <pre><code>@article{liu2025esod,
+  title = {{ESOD}: Efficient Small Object Detection on High-Resolution Images},
+  author = {Liu, Kai and Fu, Zhihang and Jin, Sheng and Chen, Ze and Zhou, Fan and Jiang, Rongxin and Chen, Yaowu and Ye, Jieping},
+  journal = {IEEE Transactions on Image Processing},
+  volume = {34},
+  pages = {183--195},
+  year = {2025},
+  doi = {10.1109/TIP.2024.3501853}
+}</code></pre>
+          <div class="row">
+            <a href="https://arxiv.org/abs/2407.16424">Paper ↗</a
+            ><a href="https://github.com/alibaba/esod">Official Code ↗</a
+            ><a
+              href="https://github.com/alibaba/esod/tree/bde3571bd7db697e441eef0278cd425e888ea026"
+              >Code revision ↗</a
+            ><a href="https://github.com/VisDrone/VisDrone-Dataset"
+              >VisDrone2019-DET ↗</a
+            >
+          </div>
+          <p class="hint">
+            Figures 1, 4–7 and 12 and the selected Table III results come from
+            <a href="https://arxiv.org/pdf/2407.16424v2#page=1"
+              >Liu et al., ESOD (arXiv v2)</a
+            >. “Ours” in the original figures refers to the paper’s authors.
+          </p>
+          <p>This independent course project explains and reproduces ESOD.</p>
+          <p class="hint">
+            A · Experiments and visualization<br>B · Paper review and writing<br>C · Method illustration and interactive explorer<br>D · Website design, integration and comparative analysis tools
+          </p>
+          <p class="hint">
+            Aerial imagery and annotations © AISKYEYE, Tianjin University,
+            VisDrone2019-DET. Course reproduction using Alibaba ESOD. Visual
+            overlays and analysis by the course team.
+          </p>
+          <p class="hint">Academic use only. The <a href="https://aiskyeye.com/data-protection/">VisDrone notice</a> references CC BY-NC-SA 3.0 for VisDrone2021. Retain attribution, use noncommercially and share adaptations alike. Confirm the 2019 release terms before redistribution.</p><a href="#top">Back to top ↑</a>
+        </footer>
+      </section>
+    </main>
+    <dialog id="light" aria-label="Enlarged figure">
+      <div class="bar">
+        <div class="row zoom" id="lz">
+          <button aria-label="Zoom out">−</button><output>1×</output
+          ><button aria-label="Zoom in">+</button><button>Reset view</button>
+        </div>
+        <button id="close">Close</button>
+      </div>
+      <div id="extra" hidden>
+        <strong id="imageTitle"></strong
+        >
+        <div id="chartNav">
+          <button id="backChart">Previous Chart</button
+          ><button id="nextChart">Next Chart</button>
+        </div>
+      </div>
+      <div id="imageCaption" hidden></div>
+      <div id="canvas" tabindex="0"></div>
+    </dialog>
+  </body>
+</html>

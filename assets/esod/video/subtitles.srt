@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:04,000
+How much of an aerial image needs further processing?
+
+2
+00:00:04,000 --> 00:00:09,000
+Look for the people at the edges of the intersection.
+
+3
+00:00:09,000 --> 00:00:14,000
+The orange boxes show all 44 annotated objects.
+
+4
+00:00:14,000 --> 00:00:20,000
+ObjSeeker predicts where objects are likely to appear.
+
+5
+00:00:20,000 --> 00:00:26,000
+AdaSlicer selects patches on the feature map.
+
+6
+00:00:26,000 --> 00:00:31,000
+The selected patches cover every labeled center in this image.
+
+7
+00:00:31,000 --> 00:00:37,000
+Four objects still go unmatched at a score cutoff of 0.25.
+
+8
+00:00:37,000 --> 00:00:43,000
+The two scenes show how the selected area can vary.
+
+9
+00:00:43,000 --> 00:00:50,000
+The circled pedestrian falls outside every patch and goes undetected.
+
+10
+00:00:50,000 --> 00:00:55,000
+Covering a target center does not guarantee a detection.

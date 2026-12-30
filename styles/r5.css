@@ -1,0 +1,274 @@
+#results #reported > h2 {
+  max-width: none;
+  margin: 6px 0 16px;
+}
+#reported .bar .eyebrow {
+  margin: 0;
+}
+#reported .bar {
+  gap: 4px 16px;
+}
+.metrics {
+  max-width: 860px;
+  margin-top: 14px;
+}
+.metrics p {
+  margin: 8px 0;
+  line-height: 1.52;
+}
+.metrics details {
+  margin: 0;
+  border: none;
+}
+.metrics summary {
+  padding: 9px 0;
+}
+#benchmark :is(th, td) {
+  padding: 8px;
+}
+#benchmark .short {
+  display: none;
+}
+#gallery {
+  margin-top: 22px;
+  padding-top: 24px;
+}
+#gallery h3,
+#gallery p {
+  margin: 6px 0;
+}
+#host {
+  margin-top: 10px;
+}
+#views {
+  margin-top: 12px;
+}
+#viewer #scenes button:not([aria-pressed="true"]) {
+  background: none;
+  border-color: transparent;
+}
+#viewer #scenes button:hover {
+  background: white;
+  border-color: #afc6e4;
+}
+#viewer .modes {
+  margin: 8px 0;
+}
+#viewer #modes {
+  background: none;
+  padding: 0;
+}
+#viewer #modes button {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  padding: 6px 12px;
+  box-shadow: none;
+  background: none;
+}
+#viewer #modes button[aria-pressed="true"] {
+  border-color: var(--action);
+}
+#locator {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: clamp(22px, 5%, 60px);
+  aspect-ratio: 1;
+  border: 2px solid white;
+  box-shadow:
+    0 0 0 1px #1119,
+    inset 0 0 0 1px #1119;
+  pointer-events: none;
+}
+#inspectTarget,
+.inspect {
+  color: var(--action);
+  background: none;
+  border: none;
+  padding: 0;
+}
+#inspectTarget {
+  float: right;
+  margin-left: 12px;
+}
+.inspect {
+  margin-left: 18px;
+}
+#tiles button span:first-child:after {
+  content: "⤢";
+  background: #172334dc;
+  color: white;
+  font-size: 21px;
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  padding: 0 7px;
+  border-radius: 4px;
+  opacity: 0;
+}
+#tiles button:is(:hover, :focus-visible) span:first-child:after {
+  opacity: 1;
+}
+#phases button {
+  position: relative;
+  overflow: hidden;
+}
+#additional {
+  margin-top: 28px;
+  padding-top: 20px;
+}
+#additional h3 {
+  margin: 6px 0 16px;
+}
+#charts .featured {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+#charts .featured figcaption {
+  font-size: 15px;
+}
+#charts .featured img {
+  margin: 0;
+}
+#charts h4 {
+  scroll-margin-top: 80px;
+}
+#chartGroups {
+  display: flex;
+  gap: 10px 22px;
+  flex-wrap: wrap;
+}
+#allCharts {
+  margin: 14px auto 0;
+}
+#analysis .finding {
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 8px 0 20px;
+}
+.finding b {
+  color: #114fae;
+}
+#analysis .pair {
+  margin-block: 20px;
+}
+#boundary {
+  margin: 32px 0 18px;
+}
+.contrast {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.contrast figure {
+  min-width: 0;
+  margin: 0;
+}
+.contrast p {
+  margin: 0;
+}
+.contrast .boundaryPair {
+  grid-template-columns: 1fr 1fr;
+}
+.contrast .bar {
+  gap: 8px;
+}
+#analysis #cases .enlarge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+#results,
+#analysis {
+  padding-block: 64px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #tiles img {
+    transition: transform 0.2s;
+  }
+  #tiles button:hover img {
+    transform: scale(1.035);
+  }
+  #phases.running button[aria-pressed="true"]:after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--action);
+    transform-origin: left;
+    animation: phaseTime var(--period) linear;
+  }
+}
+@keyframes phaseTime {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 900px) {
+  .contrast {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+@media (max-width: 767px) {
+  #benchmark .long {
+    display: none;
+  }
+  #benchmark .short {
+    display: inline;
+  }
+  #benchmark :is(th, td) {
+    padding: 8px 6px;
+  }
+  #benchmark {
+    font-size: 13px;
+  }
+  #reported .bar a {
+    font-size: 14px;
+  }
+  #viewer #modes button {
+    padding-inline: 2px;
+  }
+  #charts .featured {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  #gallery {
+    padding-top: 16px;
+    margin-top: 14px;
+  }
+  #results,
+  #analysis {
+    padding-block: 44px;
+  }
+  #reported .metrics p {
+    font-size: 15px;
+  }
+  #reported #benchSource {
+    font-size: 14px;
+  }
+  .inspect {
+    margin: 0 0 0 12px;
+    font-size: 14px;
+  }
+  #inspectTarget {
+    display: block;
+    float: none;
+    margin: 0;
+  }
+  .contrast .bar {
+    gap: 4px 12px;
+  }
+  #gallery .eyebrow {
+    margin-bottom: 5px;
+  }
+  #views {
+    margin-top: 8px;
+  }
+}

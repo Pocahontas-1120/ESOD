@@ -1,0 +1,53 @@
+/* Keep alternatives in the same grid cell so their tallest layout sets the height. */
+.switchStack,#moduleDetail{display:grid;grid-template-columns:minmax(0,1fr)}
+.switchStack>*,#moduleDetail>.module{grid-area:1/1;width:100%;min-width:0;align-self:center}
+.switchStack>[hidden],#moduleDetail>.module[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+#motivation .motives[hidden]{display:grid!important}
+#motivation .motives{align-self:start}
+#architecture .switchStack{margin-top:16px}
+#teamArch{max-width:none}
+#teamArch .zoomPlate{width:min(100%,max(320px,56%));margin:auto}
+#teamArch img{max-height:495px;object-fit:contain}
+#originalArch p{line-height:1.72}
+#moduleDetail .module img{width:100%;height:auto;aspect-ratio:2.86;object-fit:contain}
+#moduleDetail .module{align-self:start}
+#moduleDetail .source{margin-top:5px}
+#motivation article,#motivation .motives,#method>article,#architecture,#modules,#results #additional,#analysis>article,#analysis .pair,#analysis #cases,#analysis #video{max-width:1200px}
+#cases .switchStack>figure{max-width:860px;margin:auto}
+#cases .methodJump{margin:10px 0 0;font-weight:600}
+#study0 .boundaryPair{align-items:center}
+#study0 .boundaryPair img{height:auto}
+.me .me-panel{align-self:start;padding-top:clamp(0px,calc(14vw - 145px),44px)}
+.stepCopy{display:grid;align-content:start;gap:12px;width:100%}
+.me .me-stagewrap{position:relative;min-width:0}
+.me .me-stagecaption{padding-right:74px;min-height:2.9em}
+.openLens,.dismiss{color:var(--action);font-weight:600;background:white;border:0;font-size:14px}
+.openLens{position:absolute;bottom:12px;right:0;padding:0 4px;min-height:34px}
+.openLens:hover,.dismiss:hover{text-decoration:underline}
+#lensDialog{width:min(940px,94vw);height:auto;max-height:90dvh;padding:12px;border:none;border-radius:12px;margin:auto;overflow:auto;background:white}
+#lensDialog::backdrop{background:#102038aa}
+#lensDialog .dismiss{display:block;margin-left:auto;padding:5px 12px}
+#lensDialog .me-zoom{margin-top:6px;align-items:start}
+#lensDialog .me-lens-view{max-height:45vh}
+#lensDialog .me-zoomhelp{display:none}
+@media(max-width:920px){.me .me-panel{padding-top:0}.stepCopy{gap:6px}}
+@media(max-width:767px){
+ #architecture .switchStack{margin-top:10px}
+ #originalArch p{line-height:1.65}
+ #teamArch .zoomPlate{width:min(100%,355px)}
+ #teamArch figcaption{font-size:15px}
+ #cases .boundaryPair{grid-template-columns:1fr 1fr;gap:6px}
+ #study0 .boundaryPair img{height:auto}
+ #moduleDetail .module img{aspect-ratio:2.28}
+ #explorer .me-stagecaption{min-height:2.9em}
+}
+#lensDialog{height:fit-content;inset:0}
+#lensDialog .me-lens-view{max-height:none}
+#lensDialog .me-zoom-left{min-width:0}
+.me .me-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:1160px){.me .me-stats{grid-template-columns:1.12fr 1.1fr 1.45fr 1.45fr 1.15fr .66fr;gap:10px}}
+@media(min-width:921px) and (max-width:1159px){.me .me-stats{row-gap:12px}}
+@media(max-width:500px){#cases #study0 .boundaryPair{grid-template-columns:1fr;width:80%;margin:auto}}
+@media(min-width:768px){#study0 .boundaryPair{grid-template-columns:1fr;max-width:480px;margin:auto}}
+@media(min-width:768px){#study0>.zoomPlate{width:min(100%,480px);margin:auto}}
+@media(max-width:500px){#study0>.zoomPlate{width:80%;margin:auto}#cases #study0 .boundaryPair{width:100%}}
